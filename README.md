@@ -6,16 +6,10 @@ Works on **Fedora**, **Ubuntu**, **Debian**, **Arch**, and any other distro usin
 
 ## Quick Start
 
-Copy and paste this command into your terminal to fix your drivers instantly:
-
-```bash
-curl -s https://githubusercontent.com | bash
-```
+Copy and paste the contents of run.sh into your terminal to fix your drivers instantly:
 
 ## What This Script Does
 1. **Detects Your Distro**: Automatically uses the correct package manager (`dnf`, `apt`, or `pacman`) to update your system host drivers.
 2. **Updates Flatpak**: Syncs your Flatpak environment.
 3. **Purges Old Runtimes**: Removes legacy NVIDIA Flatpak libraries that often cause 3D initialization conflicts.
 4. **Forces Alignment**: Identifies your exact `nvidia-smi` version and installs the matching 64-bit and 32-bit (for older games like Red Alert 2) runtimes.
-
-*Note: Replace `YOUR_USERNAME/YOUR_REPO` in the command above with your actual GitHub path after uploading.*
