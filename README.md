@@ -1,17 +1,21 @@
-# Fedora NVIDIA Flatpak Fix
+# Universal NVIDIA Flatpak Fix
 
-Quick fix for the "No Suitable Graphics Device" error in Bottles, Steam, and Lutris on Fedora. This happens when your system's NVIDIA driver version and Flatpak's runtime version get out of sync after a system update.
+A one-liner utility to fix the "No Suitable Graphics Device" error in **Bottles**, **Steam**, and **Lutris**. This script resolves issues where your system's NVIDIA driver and Flatpak's internal runtimes get out of sync after an update.
 
-## How to use
+Works on **Fedora**, **Ubuntu**, **Debian**, **Arch**, and any other distro using Flatpak.
 
-Copy the command below and paste it into your terminal:
+## Quick Start
+
+Copy and paste this command into your terminal to fix your drivers instantly:
 
 ```bash
 curl -s https://githubusercontent.com | bash
 ```
 
-## What it does
-1. **Updates Fedora**: Runs `dnf update` to ensure your kernel and drivers are current.
-2. **Updates Flatpak**: Syncs your Flatpak runtimes.
-3. **Clean Up**: Uninstalls old NVIDIA runtimes that are no longer compatible with your current driver.
-4. **Auto-Match**: Identifies your exact `nvidia-smi` version and forces Flatpak to download the matching 64-bit and 32-bit drivers.
+## What This Script Does
+1. **Detects Your Distro**: Automatically uses the correct package manager (`dnf`, `apt`, or `pacman`) to update your system host drivers.
+2. **Updates Flatpak**: Syncs your Flatpak environment.
+3. **Purges Old Runtimes**: Removes legacy NVIDIA Flatpak libraries that often cause 3D initialization conflicts.
+4. **Forces Alignment**: Identifies your exact `nvidia-smi` version and installs the matching 64-bit and 32-bit (for older games like Red Alert 2) runtimes.
+
+*Note: Replace `YOUR_USERNAME/YOUR_REPO` in the command above with your actual GitHub path after uploading.*
